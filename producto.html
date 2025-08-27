@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Producto - Punto 5</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <header class="appbar">
+    <a id="volverCategoria" class="back-btn" href="./" aria-label="Volver"><i class="fa-solid fa-arrow-left"></i></a>
+    <span class="brand">Punto 5</span>
+    <a class="cart-icon" href="#stickyCart" aria-label="Carrito"><i class="fa-solid fa-bag-shopping"></i></a>
+  </header>
+
+  <section class="notice notice-open">
+    <span>🕒 Horario: 20:00 a 23:00, martes a domingo</span>
+    <small>Hacé click para hacer tu pedido.</small>
+  </section>
+
+  <main class="container product-detail">
+    <h1 id="prodNombre" class="section-title">Producto</h1>
+
+    <div class="carousel">
+      <button class="nav prev" id="prevImg" aria-label="Imagen anterior"><i class="fa-solid fa-chevron-left"></i></button>
+      <img id="imgPrincipal" alt="Producto"/>
+      <button class="nav next" id="nextImg" aria-label="Imagen siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <div id="pagers" class="pagers"></div>
+
+    <p id="prodDesc" class="prod-desc"></p>
+    <div class="qty-row">
+      <button id="menos" class="qty-btn" aria-label="Restar">−</button>
+      <input id="cantidad" type="number" min="1" value="1"/>
+      <button id="mas" class="qty-btn" aria-label="Sumar">+</button>
+    </div>
+
+    <textarea id="observaciones" class="obs" placeholder="Observaciones (ej: sin cebolla, extra salsa)"></textarea>
+
+    <div class="bar-add">
+      <button id="agregarBtn" class="btn-primary">Agregar</button>
+      <span id="precioText" class="price-pill">$0</span>
+    </div>
+  </main>
+
+  <aside id="stickyCart" class="cart">
+    <h2>Carrito</h2>
+    <div id="carrito" class="cart-items"></div>
+    <div id="metodoPagoDiv" class="field">
+      <label for="metodoPago">Método de pago:</label>
+      <select id="metodoPago">
+        <option value="Efectivo">Efectivo</option>
+        <option value="Transferencia">Transferencia</option>
+      </select>
+    </div>
+    <button id="enviarWhatsApp" class="btn-primary">
+      <i class="fa-brands fa-whatsapp"></i> Confirmar pedido
+    </button>
+  </aside>
+
+  <a href="https://wa.me/543546565940" id="whatsappFloat" target="_blank" aria-label="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script src="js/utils.js"></script>
+  <script src="js/producto.js"></script>
+</body>
+</html>

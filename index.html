@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Punto 5 - Menú</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <header class="appbar">
+    <button class="menu-btn" aria-label="Menú"><i class="fa-solid fa-bars"></i></button>
+    <a class="brand" href="./">Punto 5</a>
+    <a class="cart-icon" href="#stickyCart" aria-label="Carrito"><i class="fa-solid fa-bag-shopping"></i></a>
+  </header>
+
+  <section class="notice notice-open">
+    <span>🕒 Horario: 20:00 a 23:00, martes a domingo</span>
+  </section>
+
+  <main class="container">
+    <h1 class="section-title">Categorías</h1>
+    <div id="categorias" class="cats-grid"></div>
+  </main>
+
+  <aside id="stickyCart" class="cart">
+    <h2>Carrito</h2>
+    <div id="carrito" class="cart-items"></div>
+    <div id="metodoPagoDiv" class="field">
+      <label for="metodoPago">Método de pago:</label>
+      <select id="metodoPago">
+        <option value="Efectivo">Efectivo</option>
+        <option value="Transferencia">Transferencia</option>
+      </select>
+    </div>
+    <button id="enviarWhatsApp" class="btn-primary">
+      <i class="fa-brands fa-whatsapp"></i> Confirmar pedido
+    </button>
+  </aside>
+
+  <a href="https://wa.me/543546565940" id="whatsappFloat" target="_blank" aria-label="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script src="js/utils.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

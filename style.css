@@ -1,0 +1,143 @@
+/* ---- Fuente / Reset ---- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --brand:#d35400;
+  --brand-2:#e67e22;
+  --ink:#333;
+  --muted:#555;
+  --bg:#f9f9f9;
+  --card:#fff;
+  --shadow:0 6px 16px rgba(0,0,0,.12);
+  --radius:14px;
+}
+html,body{height:100%}
+body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--ink)}
+
+/* ---- AppBar ---- */
+.appbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px;background:#fff;border-bottom:1px solid #eee
+}
+.brand{font-weight:800;text-decoration:none;color:var(--ink);font-size:1.1rem}
+.menu-btn,.back-btn,.cart-icon{background:transparent;border:0;font-size:1.25rem;color:var(--ink);cursor:pointer;text-decoration:none}
+
+/* ---- Aviso ---- */
+.notice{padding:12px 16px;text-align:center}
+.notice span{font-weight:600}
+.notice small{display:block;opacity:.8}
+
+/* Horario abierto en azul */
+.notice.notice-open{
+  background:#3498db;
+  color:#fff;
+}
+.notice.notice-open small{
+  opacity:.9;
+}
+
+/* ---- Layout ---- */
+.container{max-width:1100px;margin:18px auto;padding:0 16px}
+.section-title{color:var(--brand);margin:12px 0 18px 0;font-size:1.6rem}
+
+/* ---- Categorías ---- */
+.cats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.cat-card{
+  position:relative;overflow:hidden;border-radius:18px;height:170px;box-shadow:var(--shadow);cursor:pointer
+}
+.cat-card .bg{
+  position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.65) contrast(1.05) saturate(1.1);
+  transition:transform .3s
+}
+.cat-card:hover .bg{transform:scale(1.05)}
+.cat-card .label{
+  position:absolute;left:18px;bottom:16px;color:#fff;font-weight:800;font-size:1.4rem;letter-spacing:.5px;text-shadow:0 2px 8px rgba(0,0,0,.35)
+}
+
+/* ---- Lista de productos (categoría) ---- */
+.prod-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.prod-card{
+  display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;
+  background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:12px 14px;cursor:pointer;transition:transform .2s
+}
+.prod-card:hover{transform:translateY(-2px)}
+.prod-card .thumb{
+  width:100%;height:90px;border-radius:12px;object-fit:cover;display:block
+}
+.prod-card .p-title{font-weight:700;color:#222;margin-bottom:6px}
+.prod-card .p-price{font-weight:800;color:#222;font-size:1.1rem}
+
+/* ---- Detalle de producto ---- */
+.product-detail{padding-bottom:100px}
+.carousel{
+  position:relative;background:#fff;border-radius:16px;box-shadow:var(--shadow);
+  overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:260px
+}
+.carousel img{
+  width:100%;max-height:420px;object-fit:contain;background:#00000008
+}
+.carousel .nav{
+  position:absolute;top:50%;transform:translateY(-50%);border:0;background:#ffffffd9;
+  width:42px;height:42px;border-radius:50%;box-shadow:var(--shadow);cursor:pointer;font-size:1rem
+}
+.carousel .prev{left:10px}
+.carousel .next{right:10px}
+.pagers{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.pagers .dot{width:10px;height:10px;border-radius:50%;background:#ddd}
+.pagers .dot.active{background:var(--brand)}
+
+.prod-desc{color:var(--muted);margin:14px 0 10px 0;line-height:1.5}
+.qty-row{display:flex;align-items:center;gap:8px;margin:10px 0}
+.qty-btn{
+  width:42px;height:42px;border-radius:10px;border:0;background:#ffe0cc;color:#b24300;
+  font-size:1.4rem;font-weight:800;cursor:pointer
+}
+#cantidad{width:64px;text-align:center;padding:8px;border:1px solid #ddd;border-radius:10px;font-size:1rem}
+
+.obs{width:100%;min-height:80px;border:1px solid #ddd;border-radius:12px;padding:10px;font-size:1rem}
+
+/* Barra inferior agregar */
+.bar-add{
+  position:sticky;bottom:0;display:flex;gap:10px;align-items:center;justify-content:space-between;
+  background:#fff;border:1px solid #eee;border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);margin-top:12px
+}
+.price-pill{font-weight:800;font-size:1.1rem}
+
+/* ---- Carrito sticky ---- */
+.cart{
+  position:fixed;top:84px;right:20px;width:300px;background:#fff;border-radius:16px;box-shadow:var(--shadow);
+  padding:16px;z-index:40;max-height:70vh;overflow:auto
+}
+.cart h2{margin-bottom:8px}
+.cart-items > div{display:flex;justify-content:space-between;align-items:center;margin:8px 0;gap:8px}
+.cart-items .rm{border:0;background:#ffe0e0;color:#b00020;border-radius:8px;padding:6px 8px;cursor:pointer}
+.field{margin:10px 0}
+.field label{font-weight:600;margin-bottom:6px;display:block}
+.field select{width:100%;padding:10px;border-radius:10px;border:1px solid #ccc}
+.btn-primary{
+  width:100%;padding:12px;border:0;border-radius:10px;background:var(--brand);color:#fff;font-weight:700;cursor:pointer;
+  transition:transform .2s,background .2s
+}
+.btn-primary:hover{transform:translateY(-1px);background:var(--brand-2)}
+
+/* ---- WhatsApp flotante ---- */
+#whatsappFloat{
+  position:fixed;bottom:18px;right:18px;background:#25d366;color:#fff;width:64px;height:64px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:2rem;text-decoration:none;box-shadow:var(--shadow);z-index:60
+}
+#whatsappFloat:hover{transform:translateY(-2px)}
+
+/* ---- Responsive ---- */
+@media (max-width:900px){
+  .cart{top:auto;bottom:0;right:50%;transform:translateX(50%);width:96%;border-radius:16px 16px 0 0;max-height:60vh}
+  .cats-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .prod-list{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .section-title{font-size:1.4rem}
+  .cat-card{height:150px}
+  .prod-card{grid-template-columns:110px 1fr}
+  .carousel{min-height:220px}
+  #whatsappFloat{width:70px;height:70px;font-size:2.2rem}
+}
